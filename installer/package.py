@@ -1,5 +1,5 @@
 from pathlib import Path
-import json, zipfile, struct, shutil
+import json, zipfile, struct, shutil, subprocess, os
 root=Path(__file__).resolve().parents[1]
 r=out=root/'dist'
 full=root/'extension'
@@ -14,6 +14,25 @@ def sources(folder):
 def files(z,folder,prefix):
     for name,data in sources(folder):
         z.writestr(prefix+'/'+name,data)
+def desktop(z):
+    for name,data in sources(portable):
+        if name=='manifest.json':
+            manifest=json.loads(data)
+            manifest['permissions'].append('nativeMessaging')
+            manifest['background']={'service_worker':'src/bridge.js'}
+            data=json.dumps(manifest,indent=2).encode()
+        z.writestr('desktop/'+name,data)
+    bridge=(full/'src/bridge.js').read_text('utf8').split("  if (!['captions'")[0]
+    z.writestr('desktop/src/bridge.js',bridge+'  port.disconnect();\n});\n')
+def relay(z):
+    directory=r/'relay-deps'
+    directory.mkdir(exist_ok=True)
+    for name in ('package.json','package-lock.json'):
+        shutil.copyfile(root/'native/relay'/name,directory/name)
+    subprocess.run(['npm.cmd' if os.name=='nt' else 'npm','ci','--ignore-scripts','--no-audit','--no-fund'],cwd=directory,check=True)
+    for name in ('host.cjs','known_hosts'):
+        z.writestr('relay/'+name,(root/'native/relay'/name).read_bytes())
+    files(z,directory/'node_modules/ws','relay/node_modules/ws')
 def speech(z):
     for name,data in sources(full):
         if name=='src/wear.js':continue
@@ -31,9 +50,11 @@ with archive(r/'payload.zip') as z:
     files(z,portable,'portable')
     files(z,full,'full')
     speech(z)
+    desktop(z)
+    relay(z)
     files(z,root/'native/wear','wear')
     files(z,root/'native/captions','captions')
-    for edition in ['portable','speech','full']:add_notices(z,edition)
+    for edition in ['portable','desktop','speech','full']:add_notices(z,edition)
 imgs=[(size,(full/f'icons/countrygate-{size}.png').read_bytes()) for size in (16,32,48,128)]
 ico=struct.pack('<HHH',0,1,len(imgs))
 data=b''
@@ -42,8 +63,8 @@ for size,img in imgs:
     data+=img
 (r/'cg.ico').write_bytes(ico+data)
 for kind in ['Mac','Browser']:
-    with archive(out/f'CountryGate-{kind}-5.1.0.zip') as z:
+    with archive(out/f'CountryGate-{kind}-5.2.0.zip') as z:
         files(z,portable,'CountryGate/extension')
         add_notices(z,'CountryGate')
-shutil.copyfile(root/'Getting started.txt',out/'CountryGate-5.1.0.txt')
+shutil.copyfile(root/'Getting started.txt',out/'CountryGate-5.2.0.txt')
 print('Packed', (r/'payload.zip').stat().st_size)

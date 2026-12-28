@@ -22,7 +22,7 @@ fs.copyFileSync('installer/basic.js',d+'/src/captions.js');
 write('popup.html',read('popup.html').replace(/  <button id="check".*\n/,''));
 write('popup.js',read('popup.js').replace(/const check =[^]*?button.addEventListener/,'button.addEventListener'));
 write('src/dashboard.js',read('src/dashboard.js').replace(/<button data-panel="subtitles".*?<\/button>/,'').replace(/.*id="cap-stop".*\n/,''));
-write('src/studio.js',read('src/studio.js').replace('${CountryGateWear.markup}','').replace(/    const fitting=.*\n/,'').replaceAll('if(enabled)fitting.stop();','').replaceAll('fitting.stop();',''));
+write('src/studio.js',read('src/studio.js').replace('${CountryGateWear.markup}','').replace(/    const fitting=.*\n/,'').replaceAll('if(enabled)fitting.stop();','').replaceAll('fitting.stop();','').replace(/^ +$/gm,''));
 write('src/camera.js',read('src/camera.js').replace('let outfit=null,roomFeed','let roomFeed').replace(/ document.addEventListener\('cg-fit-route'[^]*?\},true\);/,'').replace(/   let fitted;[^]*?     if\(!gl\)/,`   function draw(now,c){
      const picture=v;
      if(!gl)`));

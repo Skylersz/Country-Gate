@@ -3,7 +3,7 @@ const CountryGateWear=(()=>{
  <div class="fx-row"><select id="fit-kind" aria-label="Clothing"><option value="tee">Black graphic tee</option><option value="jacket">Tweed jacket</option><option value="custom">My shirt photo</option><option value="coat">My jacket photo</option></select>
  <select id="fit-size" aria-label="Try-on resolution"><option value="512">Fast · 512</option><option value="640">Detail · 640</option></select></div>
  <input type="file" id="fit-file" accept="image/jpeg,image/png,image/webp" hidden>
- <div class="fx-row"><button id="fit-go" style="background:#195943;color:white;flex:1">Try on locally</button><button disabled id="fit-use">Apply to camera</button></div>
+ <div class="fx-row"><button id="fit-go" style="flex:1">Try on locally</button><button disabled id="fit-use">Apply to camera</button></div>
  <p id="fit-note" class="helper" role="status">Local GPU · Video will lag behind audio. Start with a preview.</p>
  <p class="helper">OmeTV prohibits altered live video. Applying effects to a call risks a ban.</p></details>`;
  function create(root,enable){

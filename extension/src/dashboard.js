@@ -125,6 +125,25 @@ const CountryGateDashboard = (() => {
     const host = document.createElement('div');
     const shadow = host.attachShadow({ mode: 'open' });
     shadow.innerHTML = markup;
+    const icons={
+      controls:'M3 7h7m4 0h7M3 17h11m4 0h3M10 4v6m8 4v6',
+      subtitles:'M5 4h14q3 0 3 3v10q0 3-3 3H5q-3 0-3-3V7q0-3 3-3zm1 7h3m4 0h5M6 15h7m3 0h2',
+      studio:'M5 7h9q2 0 2 2v6q0 2-2 2H5q-2 0-2-2V9q0-2 2-2zm11 4 5-3v8l-5-3',
+      rooms:'M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0zM1 20a7 6 0 0 1 14 0M16 4a4 4 0 0 1 0 8m2 3q4 1 4 5'
+    };
+    const nav=shadow.querySelector('nav');
+    nav.style.setProperty('--tabs',nav.childElementCount);
+    function addIcon(tab,d){
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      const path=document.createElementNS(svg.namespaceURI,'path');
+      for(const [name,value] of Object.entries({'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round'}))svg.setAttribute(name,value);
+      path.setAttribute('d',d);svg.append(path);tab.prepend(svg);
+    }
+    for(const tab of nav.children)addIcon(tab,icons[tab.dataset.panel]);
+    addIcon(shadow.querySelector('.timing label'),'M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0zm-8 0 4-4M10 2h4m-2 0v3m6 2 2-2');
+    addIcon(shadow.querySelector('#cg-allow-title'),'M5 21V4q3-2 7 0t7 0v10q-3 2-7 0t-7 0');
+    addIcon(shadow.querySelector('.status h2'),icons.studio);
+    addIcon(shadow.querySelector('#cg-stats-title'),'M4 20v-7m5 7V5m6 15V9m5 11V3');
     const stylesheet = new CSSStyleSheet();
     stylesheet.replaceSync(CountryGateDashboardStyle + CountryGateStudio.css + CGRoomView.css);
     shadow.adoptedStyleSheets = [stylesheet];
@@ -138,6 +157,7 @@ const CountryGateDashboard = (() => {
     CountryGateRoom.create(shadow);
     for (const tab of shadow.querySelectorAll('nav button')) {
       tab.onclick = () => {
+        nav.style.setProperty('--active',Array.from(nav.children).indexOf(tab));
         for (const other of shadow.querySelectorAll('nav button')) {
           other.setAttribute('aria-pressed',String(other === tab));
           find('#'+other.dataset.panel).hidden = other !== tab;
@@ -348,6 +368,7 @@ const CountryGateDashboard = (() => {
     });
 
     function displayDelay(milliseconds) {
+      delay.style.setProperty('--delay',100*milliseconds/Number(delay.max)+'%');
       delayValue.textContent = milliseconds === 0 ? 'Instant' : milliseconds + ' ms';
       delay.setAttribute('aria-valuetext', milliseconds === 0 ? 'Instant' : milliseconds + ' milliseconds');
     }

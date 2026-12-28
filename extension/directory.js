@@ -1,6 +1,7 @@
 'use strict';
 function cgEdition(manifest){
   const files=manifest.content_scripts.flatMap(s=>s.js);
+  if(manifest.permissions.includes('nativeMessaging')&&!manifest.web_accessible_resources.some(rule=>rule.resources.includes('src/pcm.js')))return 'desktop';
   return files.includes('src/wear.js')?'full':manifest.permissions.includes('nativeMessaging')?'speech':'portable';
 }
 // File system handles stay in the extension origin, never in a content script.

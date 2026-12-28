@@ -5,3 +5,24 @@ button{width:100%;border:0;background:#191919;color:white;font:inherit;font-weig
 button:hover{background:#333}button:disabled{opacity:.5}
 p{margin:12px 0 0;text-align:center;font-size:12px;color:#666}
 #room{background:#146451;margin-top:8px}#prefs,#check{margin-top:8px;background:#f0f0f0;color:#171717}
+
+html{color-scheme:dark;background:#101827}
+body{min-height:auto;width:290px;margin:0;padding:21px;color:#f4f6fc;background:radial-gradient(80% 95% at 0% 12%,#79859777,transparent 58%),radial-gradient(62% 72% at 80% 0%,#19608170,transparent 80%),radial-gradient(56% 70% at 9% 102%,#a74a4a66,transparent 75%),radial-gradient(70% 70% at 100% 95%,#3a599b59,transparent),#0c1521;background-attachment:fixed;font:15px/1.5 "Segoe UI Variable",system-ui,sans-serif}
+main{margin:5vh auto;padding:clamp(14px,4vw,28px);color:#f7f9ff;border-radius:26px;width:min(680px,95vw);border:1px solid #ffffff38;background:linear-gradient(137deg,#ffffff18,#ffffff05),#111a2c80;backdrop-filter:blur(28px);box-shadow:0 20px 72px #04081040;animation:cgIn .3s ease-out}
+header,footer,details{border-color:#ffffff24}
+main>header{font-size:21px;letter-spacing:-.04em}main>header img,header img{border-radius:10px}
+body section:not(#rooms){background:#ffffff0d;border-radius:18px;border:1px solid #ffffff24;padding:18px;margin:14px 0;box-shadow:none}
+h1{letter-spacing:-.034em;font-size:19px}
+body p,ol,footer,small{color:#cdd6e5}a,summary,output{color:#b2e3ff}
+input,select,button{color:#f8faff;background:#ffffff0e;border:1px solid #ffffff38;border-radius:14px;transition:background .2s,transform .16s}
+input::placeholder{color:#b6c2d4}option{background:#1c2b3f}button.primary{background:#f4f7ff;color:#0d2130}
+button:hover{background:#ffffff20}button.primary:hover{background:#d2e6ff}button:active{transform:scale(.975)}
+output[data-error=true]{color:#ffb6b5}
+@keyframes cgIn{from{transform:translateY(6px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+body button{padding:12px 16px;font-size:14px;text-align:left;display:flex;justify-content:space-between;align-items:center}
+body button:after{content:"\2197";opacity:.74}body button:first-of-type{background:#f2f6ff;color:#172335}
+body #room,body #check,body #prefs{background:#ffffff0e;border:1px solid #fff3;color:#fafbff}
+body :is(#room,#check,#prefs):hover{background:#ffffff20}body p{font-size:12px}header h1{font-size:19px}

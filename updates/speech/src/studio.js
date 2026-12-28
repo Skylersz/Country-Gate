@@ -41,7 +41,7 @@ const CountryGateStudio=(()=>{
     <button id="fx-original">Original</button></div>
     <label class="fx-self"><input id="fx-self" type="checkbox" role="switch" checked>Show effects in my OmeTV self-view</label>
     <p id="fx-health" role="status" class="helper">Waiting for OmeTV’s camera</p></div>
-    
+
     <details open class="sculpt"><summary>Face sculpt</summary>
       <div class="parts">${sculpt.map(([name],i)=>'<button data-part="'+i+'" aria-pressed="'+(i===0)+'">'+name+'</button>').join('')}</div>
       ${sculpt.map(([,fields],i)=>'<div class="pair" data-group="'+i+'" '+(i?'hidden':'')+'>'+fields.map(field).join('')+'</div>').join('')}

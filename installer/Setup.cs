@@ -12,7 +12,7 @@ using Microsoft.Win32;
 using System.Linq;
 using System.Web.Script.Serialization;
 [assembly: AssemblyTitle("CountryGate Setup")]
-[assembly: AssemblyVersion("5.1.0.0")]
+[assembly: AssemblyVersion("5.2.0.0")]
 [assembly: AssemblyProduct("CountryGate")]
 class Setup : Form {
  static readonly string home=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CountryGate","Desktop");
@@ -106,12 +106,23 @@ class Setup : Form {
    Register("wearact",outfit);
   }
  }
+ bool InstallRelay(){
+  string node=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"nodejs","node.exe");
+  if(!File.Exists(node)||FileVersionInfo.GetVersionInfo(node).FileMajorPart<20||!File.Exists(Path.Combine(sys,"OpenSSH","ssh.exe")))return false;
+  string dir=Path.Combine(home,"relay");
+  Unpack(dir,"relay");
+  File.WriteAllText(Path.Combine(dir,"host.cmd"),"@echo off\r\n"+Q(node)+" "+Q("%~dp0host.cjs")+"\r\n",Encoding.Default);
+  Register("relay",dir);
+  return true;
+ }
  void Install(int level){
   Directory.CreateDirectory(home);
   if(level>0)AI(level==2);
   Status("Installing camera rooms and browser tools...");
   installPath=Path.Combine(home,"extension");
-  Unpack(installPath,new[]{"portable","speech","full"}[level]);
+  bool relay=InstallRelay();
+  Status(relay?"Private relay available.":"Joining works. Hosting a private relay requires Node 20+ and Windows OpenSSH.");
+  Unpack(installPath,new[]{relay?"desktop":"portable","speech","full"}[level]);
   if(!File.Exists(Path.Combine(installPath,"manifest.json")))throw new Exception("Manifest missing");
  }
  void Put(Control c,string s,int x,int y,int width,int height){
@@ -120,7 +131,7 @@ class Setup : Form {
  void Options(){
   note.Text=edition.SelectedIndex==2?"NVIDIA + Ubuntu 24.04 in WSL 2. Allow 28 GB free. Includes LocAvatar under BUSL 1.1 for personal use.":"";
   if(edition.SelectedIndex==1)note.Text="NVIDIA speech and translation. Allow 10 GB free for verified downloads. No clothing model.";
-  if(edition.SelectedIndex==0)note.Text="Includes two-camera rooms, layouts, effects and freeze. No local AI downloads or NVIDIA GPU needed.";
+  if(edition.SelectedIndex==0)note.Text="Rooms, effects and freeze. Enables private hosting with Node 20+ and Windows OpenSSH. Guests need neither.";
  }
  void Detect(){
   string gpu="";
@@ -148,7 +159,7 @@ class Setup : Form {
   Font=new Font("Segoe UI",10);BackColor=Color.White;ForeColor=Color.FromArgb(24,45,41);
   FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;AutoScaleMode=AutoScaleMode.Dpi;
   Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-  var title=new Label{Font=new Font("Segoe UI",20,FontStyle.Bold)};Put(title,"CountryGate   /   5.1",26,20,490,48);
+  var title=new Label{Font=new Font("Segoe UI",20,FontStyle.Bold)};Put(title,"CountryGate   /   5.2",26,20,490,48);
   Put(device,"Checking optional hardware...",29,76,483,28);
   Put(new Label(),"Browser",29,115,130,23);Put(new Label(),"Features",176,115,310,23);
   browser.DropDownStyle=edition.DropDownStyle=ComboBoxStyle.DropDownList;
@@ -179,7 +190,7 @@ class Setup : Form {
  }
  [STAThread]static int Main(string[] args){
   if(args.Length==2&&args[0]=="--verify"&&!Directory.Exists(args[1])){
-   foreach(var kind in new[]{"portable","speech","full","captions","wear"})Unpack(Path.Combine(args[1],kind),kind);
+   foreach(var kind in new[]{"portable","speech","full","captions","wear","desktop","relay"})Unpack(Path.Combine(args[1],kind),kind);
    return 0;
   }
   Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);Application.Run(new Setup());return 0;

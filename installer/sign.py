@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parents[1]
 version = json.loads((root/'extension/manifest.json').read_bytes())['version']
 editions = {}
 with ZipFile(root/'dist/payload.zip') as payload:
-    for edition in ('full','portable','speech'):
+    for edition in ('full','portable','speech','desktop'):
         files = editions[edition] = {}
         for name in sorted(payload.namelist()):
             if not name.startswith(edition+'/'): continue

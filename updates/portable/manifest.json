@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "CountryGate",
-  "version": "5.1.0",
+  "version": "5.2.0",
   "description": "Two-person camera rooms, browser camera effects, country filters and video freeze controls.",
   "permissions": [
     "storage",

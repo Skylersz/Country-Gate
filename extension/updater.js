@@ -110,6 +110,10 @@ chrome.runtime.onInstalled.addListener(schedule);
 chrome.alarms.onAlarm.addListener(a=>{if(['cg-update','cg-retry'].includes(a.name))void checkOnce()});
 chrome.runtime.onMessage.addListener((msg,sender,respond)=>{
   if(sender.id!==chrome.runtime.id)return;
+  if(msg?.type==='cg-open-room'&&sender.frameId===0&&sender.origin==='https://ome.tv'){
+    chrome.tabs.create({url:chrome.runtime.getURL('rooms/index.html')}).then(()=>respond(true),()=>respond(false));
+    return true;
+  }
   if(msg?.type==='cg-options'){chrome.runtime.openOptionsPage().then(()=>respond(true),()=>respond(false));return true}
   if(msg?.type!=='cg-update'||sender.url!==chrome.runtime.getURL('settings.html'))return;
   (async()=>{

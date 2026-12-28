@@ -1,6 +1,8 @@
 # Building Country Gate
 
-Use Node.js 22 or newer and Python 3.11 or newer. From the root of a clean checkout, run `python build.py` (or `python3 build.py`). No package installation is needed to build. The extension includes its browser dependencies.
+Use Node.js 22 or newer with npm and Python 3.11 or newer. From the root of a clean checkout, run `python build.py` (or `python3 build.py`). The build installs the locked ws dependency into dist/relay-deps with lifecycle scripts disabled. The extension includes its browser dependencies.
+
+To register the Windows helper for a source installation, run `node native/relay/install.cjs`. The Windows OpenSSH client must be installed. To test with synthetic cameras, set CG_RELAY_TEST=1 and run `node tests/check.cjs extension dist/portable`. This opens a temporary public tunnel, copies an ephemeral invite to the clipboard, and closes the tunnel when the room ends.
 
 The output in `dist/` includes separate Mac and portable ZIPs. On 64-bit Windows the script also uses the .NET Framework 4.x C# compiler to build the setup executable and write SHA256SUMS.txt. The Windows installer bundles three feature sets, enabling optional downloads only when selected. The files in the extension folder are the full Windows version. To build just the portable extension run `node installer/portable.cjs`.
 

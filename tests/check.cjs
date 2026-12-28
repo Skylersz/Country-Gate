@@ -43,11 +43,19 @@ const contexts=[];
  const h=await browser('host',process.argv[2]||'extension'),g=await browser('guest',process.argv[3]||'extension','chromium');
  const click=(p,id)=>p.locator('#duo-'+id).click(),note=p=>p.locator('#duo-info').textContent({timeout:1200});
  try{
- await h.locator('.launcher').click();await h.locator('[data-panel=rooms]').click();
- await click(h,'host');
- await h.locator('#duo-copy:enabled').waitFor({timeout:15000});
- const code=await h.locator('#duo-key').inputValue();
- assert.equal(code.length,14);console.log('room open');
+ const relay=!!process.env.CG_RELAY_TEST;
+ await h.locator('.launcher').click();await h.waitForTimeout(450);await h.screenshot({path:tmp+'controls.png'});await h.locator('[data-panel=rooms]').click();
+ await h.waitForTimeout(450);await h.screenshot({path:tmp+'rooms.png'});
+ await click(h,relay?'relay':'host');
+ await h.locator('#duo-copy:enabled').waitFor({timeout:38000});
+ let code=await h.locator('#duo-key').inputValue();
+ if(relay){
+   await contexts[0].grantPermissions(['clipboard-read','clipboard-write'],{origin:'https://ome.tv'});
+   await h.bringToFront();await click(h,'copy');
+   await h.getByText('Copied',{exact:true}).first().waitFor();
+   code=await h.evaluate(()=>navigator.clipboard.readText());
+   assert(code.startsWith('CG2.'));
+ }else assert.equal(code.length,14);console.log('room open');
  await g.locator('#duo-code').fill(code);await click(g,'join');assert((await note(g)).includes('Confirm'));
  await g.locator('#duo-consent').check();await click(g,'join');
  await h.locator('#duo-yes').waitFor({timeout:23000});

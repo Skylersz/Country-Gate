@@ -11,10 +11,22 @@ mode, click Load unpacked and choose the extension folder containing manifest.js
 Pin CountryGate. Reload any previously open page when you are ready to reconnect.
 Your browser or device administrator may restrict unpacked extensions.
 
-Meet in a room
+Private rooms over a VPN
+On Windows, Setup enables private hosting when Node.js 20+ is installed under
+Program Files and the Windows OpenSSH client is present. Re-run Setup after
+installing these if necessary. Guests only need the latest browser extension.
+The host selects Rooms > Host private relay > Copy code. The guest opens
+Open camera room from the extension menu and pastes the whole private code.
+Confirm consent and the four digits before accepting. Share codes privately.
+This mode sends encrypted video via localhost.run without direct peer addresses.
+The service sees connecting addresses. It needs outbound SSH (host, port 22)
+and secure WebSockets (guest, port 443). Traffic can be slow. Start a new room
+if the temporary tunnel drops. The room does not protect other connections.
+
+Meet in a standard room
 1. Both of you can open the CountryGate icon and choose Open camera room.
    This works on its own. Neither person needs to start a public chat.
-2. One person chooses Create room and grants camera access. Share the code privately.
+2. One person chooses Create standard room and grants camera access. Share the code privately.
    The code is for one friend and expires after 10 minutes if unused.
 3. The guest enters the same code, confirms video sharing and selects Join room.
    Confirm the four digits together before the host chooses Accept friend.
@@ -40,7 +52,7 @@ keeping the room open. Leave room to stop sharing. F8 controls the page freeze.
 Mac keyboards may require Fn with function keys. Use preview only on OmeTV.
 Its rules prohibit altered video and using the mix there risks a ban.
 
-VPN and updates
+Standard room VPN and updates
 Open the extension icon and select VPN & updates. Try Automatic first. If the
 room times out, each participant can choose VPN mode and enter TURN credentials
 from their provider. Choose a TLS endpoint on TCP 443 if available. Select
