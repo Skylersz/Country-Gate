@@ -1,0 +1,53 @@
+CountryGate 5   /   Camera rooms
+
+Set up once
+Use desktop Chrome or Edge. Keep only one copy of CountryGate enabled.
+On Windows, run the setup and choose Camera rooms + core tools for the fastest setup.
+The setup opens the extension folder. Leave it installed there.
+On Mac or Linux, unpack the ZIP and put the CountryGate folder somewhere permanent.
+On Mac you can optionally run Install CountryGate.command to copy the extension to
+your Library. If the unsigned installer is blocked, use the folder directly instead.
+On the extensions page (chrome://extensions or edge://extensions) enable Developer
+mode, click Load unpacked and choose the extension folder containing manifest.json.
+Pin CountryGate. Reload any previously open page when you are ready to reconnect.
+Your browser or device administrator may restrict unpacked extensions.
+
+Meet in a room
+1. Both of you can open the CountryGate icon and choose Open camera room.
+   This works on its own. Neither person needs to start a public chat.
+2. One person chooses Create room and grants camera access. Share the code privately.
+   The code is for one friend and expires after 10 minutes if unused.
+3. The guest enters the same code, confirms video sharing and selects Join room.
+   Confirm the four digits together before the host chooses Accept friend.
+4. Both see the mix. The host can swap sides or drag the inset, resize it,
+   choose a frame and change the border. The layout is saved on this device.
+   Start with a rounded 28% inset in a lower corner. Leave faces clear.
+5. Keep the room tab open. Pause room pauses your room video. It does not pause
+   other video calls. Leave room to disconnect. Create a new code to reconnect.
+
+This is a video-only room. Neither your microphone nor other callers join it.
+Use a separate voice call if desired. The host sees and can share the combined
+picture. Only accept people you trust. PeerJS Cloud is used for signaling.
+WebRTC may expose network addresses to the other person and can use a relay.
+Both computers need Internet access. If blocked, try a different network.
+Check camera access for the browser in system settings and close other camera apps.
+
+Camera integration
+The standalone tab is a shared preview, not a system-wide virtual webcam.
+The integrated host opens Right Shift > Rooms on the page with their local camera
+already visible, then creates a room there. Guests can still use the standalone tab.
+Apply to camera routes the mix to the page. F9 restores the original feed while
+keeping the room open. Leave room to stop sharing. F8 controls the page freeze.
+Mac keyboards may require Fn with function keys. Use preview only on OmeTV.
+Its rules prohibit altered video and using the mix there risks a ban.
+
+Compatibility
+Core rooms work between the browser-only and Windows editions. Chrome or Edge
+on Apple Silicon needs no Python, WSL, NVIDIA software or Intel translation.
+Safari and mobile browsers are not supported. Browser effects use local graphics.
+The Mac and browser packages omit native captions, translation and WearAct.
+Windows AI options require compatible NVIDIA hardware and drivers. The clothing
+runtime targets compute capability 8.9 with about 12 GB VRAM or more and an
+existing Ubuntu-24.04 distro under WSL 2. Setup downloads and checks the models
+only for selected options. It does not install drivers or change system features.
+For personal use. See the bundled third-party notices and licenses.

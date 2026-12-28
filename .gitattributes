@@ -1,0 +1,7 @@
+* -text
+*.png binary
+*.wasm binary
+*.tflite binary
+*.task binary
+*.safetensors binary
+native/wear/cg-live binary
