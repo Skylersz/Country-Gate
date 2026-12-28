@@ -1,4 +1,4 @@
-# Country Gate, the ultimate OmniTV mod
+# Country Gate, the ultimate OmeTV mod
 
 An independent Chrome and Edge extension for **OmeTV**. Share a video frame with a friend, tune your camera, choose countries and generate local captions.
 
