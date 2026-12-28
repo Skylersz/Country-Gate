@@ -11,7 +11,7 @@ const read=f=>fs.readFileSync(d+'/'+f,'utf8');
 const write=(f,s)=>fs.writeFileSync(d+'/'+f,s);
 const manifest=JSON.parse(read('manifest.json'));
 manifest.description='Two-person camera rooms, browser camera effects, country filters and video freeze controls.';
-manifest.permissions=['storage'];delete manifest.background;
+manifest.permissions=['storage','alarms'];manifest.background={service_worker:'updater.js'};
 for(const c of manifest.content_scripts){
  c.js=c.js.filter(f=>f!=='src/wear.js');
  for(const f of c.js)if(!fs.existsSync(path.join(d,f))&&f!=='src/captions.js')throw Error('Missing '+f);

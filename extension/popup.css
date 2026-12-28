@@ -4,4 +4,4 @@ span{display:flex}h1{font-size:18px;letter-spacing:-.04em;margin:0;font-weight:6
 button{width:100%;border:0;background:#191919;color:white;font:inherit;font-weight:550;cursor:pointer;border-radius:22px;padding:10px}
 button:hover{background:#333}button:disabled{opacity:.5}
 p{margin:12px 0 0;text-align:center;font-size:12px;color:#666}
-#room{background:#146451;margin-top:8px}#check{margin-top:8px;background:#f0f0f0;color:#171717}
+#room{background:#146451;margin-top:8px}#prefs,#check{margin-top:8px;background:#f0f0f0;color:#171717}

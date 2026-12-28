@@ -154,7 +154,7 @@
        }
        if(roomMix){
          // Consume only recent composed frames and never feed a previous mix back into the preview.
-         const fresh=roomMix.isConnected&&raw===selected&&now-Number(roomMix.dataset.stamp)<450;
+         const fresh=roomMix.isConnected&&now-Number(roomMix.dataset.stamp)<450;
          if(fresh||!c.enabled){
            ctx.drawImage(fresh?roomMix:v,0,0,w,h);painted=true;
          }
@@ -171,7 +171,7 @@
          c.bg===5&&!photo?'Choose a photo. Using graphite.':needFace(c)&&!detected?'Searching for a face':
          (usesVision?'Local AI · '+(detected?'Face tracked ':'')+(mask?'Background active':''):'Local processing · F8 controls camera and mic');
        const attached=[...bindings].some(([s,b])=>b.raw===raw&&s.track===(active?track:raw));
-       const state=roomMix?(attached?'Room · sender':'Room · local'):attached?(active?'Studio · sender':'Original · sender'):(active?'Studio · local':'Original · local');
+       const state=roomMix?(attached&&roomMix.isConnected&&now-Number(roomMix.dataset.stamp)<450?'Room · sender':'Room · local'):attached?(active?'Studio · sender':'Original · sender'):(active?'Studio · local':'Original · local');
        if(active&&c.selfView&&localVideo)paintSelf(out);
        preview(active?out:v,state,active?health:'Original camera · choose a look and press Apply.',rate,!!error||!!(warm&&now-start>9000));
      }catch(e){flush();if(raw===selected){removeOverlay();preview(null,'Studio error',e.message,'',true)}}

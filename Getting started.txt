@@ -5,8 +5,7 @@ Use desktop Chrome or Edge. Keep only one copy of CountryGate enabled.
 On Windows, run the setup and choose Camera rooms + core tools for the fastest setup.
 The setup opens the extension folder. Leave it installed there.
 On Mac or Linux, unpack the ZIP and put the CountryGate folder somewhere permanent.
-On Mac you can optionally run Install CountryGate.command to copy the extension to
-your Library. If the unsigned installer is blocked, use the folder directly instead.
+On Mac use the extension folder directly. No installation script is needed.
 On the extensions page (chrome://extensions or edge://extensions) enable Developer
 mode, click Load unpacked and choose the extension folder containing manifest.json.
 Pin CountryGate. Reload any previously open page when you are ready to reconnect.
@@ -36,10 +35,28 @@ Camera integration
 The standalone tab is a shared preview, not a system-wide virtual webcam.
 The integrated host opens Right Shift > Rooms on the page with their local camera
 already visible, then creates a room there. Guests can still use the standalone tab.
-Apply to camera routes the mix to the page. F9 restores the original feed while
+Share both on camera routes the mix to the page. F9 restores the original feed while
 keeping the room open. Leave room to stop sharing. F8 controls the page freeze.
 Mac keyboards may require Fn with function keys. Use preview only on OmeTV.
 Its rules prohibit altered video and using the mix there risks a ban.
+
+VPN and updates
+Open the extension icon and select VPN & updates. Try Automatic first. If the
+room times out, each participant can choose VPN mode and enter TURN credentials
+from their provider. Choose a TLS endpoint on TCP 443 if available. Select
+Test and save on both devices and create a fresh room. A successful test shows
+the server allocated a relay. Your VPN must also allow PeerJS signaling.
+Country Gate does not include a paid relay account or supply private credentials.
+
+To upgrade from 5.0, replace the files inside the installed extension folder
+with those from the matching edition and reload the extension. Windows setup
+users can rerun setup and select their previous edition. Keep the same path.
+From 5.1, the extension checks GitHub every 12 hours. Under VPN & updates, click
+Enable auto-update, select that extension folder and grant write access. Keep
+only the distributed files in this folder. Close OmeTV and camera rooms before
+installing. Permissions may need renewal after browser restart. The updater
+verifies the release signature and file hashes. Native programs and permission
+changes require manual updates. Turn off auto-install to forget the folder.
 
 Compatibility
 Core rooms work between the browser-only and Windows editions. Chrome or Edge

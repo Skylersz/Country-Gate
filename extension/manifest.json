@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
   "name": "CountryGate",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "description": "Two-person camera rooms, Camera Studio, country filters, freeze and optional local AI.",
   "permissions": [
     "storage",
-    "nativeMessaging"
+    "nativeMessaging",
+    "alarms"
   ],
   "icons": {
     "16": "icons/countrygate-16.png",
@@ -85,5 +86,9 @@
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'"
-  }
+  },
+  "host_permissions": [
+    "https://ome.tv/*"
+  ],
+  "options_page": "settings.html"
 }

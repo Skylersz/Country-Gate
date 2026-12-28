@@ -2,13 +2,13 @@
 
 An independent Chrome and Edge extension for **OmeTV**. Share a video frame with a friend, tune your camera, choose countries and generate local captions.
 
-[**Download the latest release**](../../releases/latest) · [Setup guide](Getting%20started.txt) · [Build from source](BUILD.md)
+[**Download the latest release**](https://github.com/Skylersz/Country-Gate/releases/latest) · [Setup guide](Getting%20started.txt) · [Build from source](BUILD.md)
 
 | Platform | Download | Included |
 | --- | --- | --- |
-| Windows | [Setup.exe](../../releases/download/v5.0.0/CountryGate-Setup-5.0.0.exe) | Core tools plus optional NVIDIA features |
-| Mac, including Apple Silicon | [Mac.zip](../../releases/download/v5.0.0/CountryGate-Mac-5.0.0.zip) | Browser tools and camera rooms |
-| Linux or manual install | [Browser.zip](../../releases/download/v5.0.0/CountryGate-Browser-5.0.0.zip) | Browser tools and camera rooms |
+| Windows | [Setup.exe](https://github.com/Skylersz/Country-Gate/releases/download/v5.1.0/CountryGate-Setup-5.1.0.exe) | Core tools plus optional NVIDIA features |
+| Mac, including Apple Silicon | [Mac.zip](https://github.com/Skylersz/Country-Gate/releases/download/v5.1.0/CountryGate-Mac-5.1.0.zip) | Browser tools and camera rooms |
+| Linux or manual install | [Browser.zip](https://github.com/Skylersz/Country-Gate/releases/download/v5.1.0/CountryGate-Browser-5.1.0.zip) | Browser tools and camera rooms |
 
 ### Install
 
@@ -19,6 +19,12 @@ Run the unsigned setup or extract a ZIP to a permanent folder. Open `chrome://ex
 Open the extension menu and select **Open camera room**. Create a room and send its code privately to one friend. They can join from either operating system. Compare the four digits before accepting. Pick a split screen or drag a framed inset into position. The layout is saved locally.
 
 Rooms are video only. The standalone room works without a public chat. PeerJS Cloud handles signaling. WebRTC may use a relay or reveal your network address to your guest. Only share with someone you trust. The host can share the combined picture.
+
+### VPN connections and updates
+
+Open **VPN & updates** from the extension icon. Try Automatic first. If the connection fails, select VPN mode on both machines and enter your own TURN connection details, preferably TLS over TCP port 443. Select **Test and save**, then create a fresh room. A third-party relay account may be needed. The connection test does not open a camera.
+
+Install 5.1 manually once. To opt into automatic installation of signed browser updates, choose **Enable auto-update** and grant access to your installed extension folder. Country Gate checks GitHub twice a day. It waits for room and OmeTV tabs to close. Native tools are updated separately.
 
 ### Before using
 

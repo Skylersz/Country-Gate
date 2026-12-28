@@ -41,25 +41,9 @@ for size,img in imgs:
     ico+=struct.pack('<BBBBHHII',size,size,0,0,1,32,len(img),6+16*len(imgs)+len(data))
     data+=img
 (r/'cg.ico').write_bytes(ico+data)
-script='''#!/bin/zsh
-set -eu
-src="$(cd "$(dirname "$0")" && pwd)/extension"
-dst="$HOME/Library/Application Support/CountryGate/5.0.0/extension"
-test -f "$src/manifest.json"
-mkdir -p "$dst"
-/usr/bin/ditto "$src" "$dst"
-/usr/bin/open -R "$dst"
-echo 'In Chrome or Edge, open Extensions, enable Developer mode, and choose Load unpacked.'
-echo "Select $dst"
-'''
 for kind in ['Mac','Browser']:
-    with archive(out/f'CountryGate-{kind}-5.0.0.zip') as z:
+    with archive(out/f'CountryGate-{kind}-5.1.0.zip') as z:
         files(z,portable,'CountryGate/extension')
         add_notices(z,'CountryGate')
-        if kind=='Mac':
-            info=zipfile.ZipInfo('CountryGate/Install CountryGate.command')
-            info.create_system=3
-            info.external_attr=0o100755<<16
-            z.writestr(info,script)
-shutil.copyfile(root/'Getting started.txt',out/'CountryGate-5.0.0.txt')
+shutil.copyfile(root/'Getting started.txt',out/'CountryGate-5.1.0.txt')
 print('Packed', (r/'payload.zip').stat().st_size)

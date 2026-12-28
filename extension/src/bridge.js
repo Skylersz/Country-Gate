@@ -1,3 +1,4 @@
+importScripts('../updater.js');
 // Only accept our top-level content script. There is no local network listener.
 chrome.runtime.onConnect.addListener(port => {
   if (!['captions','wearact'].includes(port.name) || port.sender?.id !== chrome.runtime.id ||

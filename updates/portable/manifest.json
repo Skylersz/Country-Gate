@@ -1,0 +1,91 @@
+{
+  "manifest_version": 3,
+  "name": "CountryGate",
+  "version": "5.1.0",
+  "description": "Two-person camera rooms, browser camera effects, country filters and video freeze controls.",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "icons": {
+    "16": "icons/countrygate-16.png",
+    "32": "icons/countrygate-32.png",
+    "48": "icons/countrygate-48.png",
+    "128": "icons/countrygate-128.png"
+  },
+  "action": {
+    "default_title": "CountryGate",
+    "default_icon": {
+      "16": "icons/countrygate-16.png",
+      "32": "icons/countrygate-32.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ome.tv/*"
+      ],
+      "world": "MAIN",
+      "js": [
+        "src/freeze.js",
+        "src/render.js",
+        "src/face.js",
+        "src/camera.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://ome.tv/*"
+      ],
+      "world": "MAIN",
+      "js": [
+        "src/preview.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://ome.tv/*"
+      ],
+      "js": [
+        "rooms/peer.js",
+        "rooms/view.js",
+        "rooms/mixer.js",
+        "rooms/room.js",
+        "src/countries.js",
+        "src/settings.js",
+        "src/ometv.js",
+        "src/session.js",
+        "src/dashboard-style.js",
+        "src/captions.js",
+        "src/studio.js",
+        "src/dashboard.js",
+        "src/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAui/9gcD2SUtXrwmLYP9v6+3W1ymzIQ2ZmA4puwjWmW5Mg/UwYbcFuIpkzCzC7xsJrOyZO9thhApBewQwmGawIszFl4WeESExK/EeINuPYoplwbS6gm4OyAbtSZY8Nfjf92zXU+BSX10++8OfwENr7aZMMiigP3Yv+6EXuxhGLydRiXQY9nTrUxRyGvFbCnpjEZwHRQJa0/flnyM3OG73sXvwsTqZkckuVMtlHV1TXl+lYwJaJiDXJbdUFu6TUnucex51WcLzrRccYv+Kf/YW1/jBibZkxtw/IcunmnytkMGXUFkZpow1axR42+Dkaft+uDjbeT9i7nz6MfGYRdheAwIDAQAB",
+  "background": {
+    "service_worker": "updater.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "vision/index.html"
+      ],
+      "matches": [
+        "https://ome.tv/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'"
+  },
+  "host_permissions": [
+    "https://ome.tv/*"
+  ],
+  "options_page": "settings.html"
+}

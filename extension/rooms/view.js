@@ -2,6 +2,7 @@ const CGRoomView=(()=>{
 const html=`<section id="rooms" hidden aria-label="Camera room">
  <div class="duo-head"><strong>Camera room</strong><span id="duo-badge">Video only</span></div>
  <div id="duo-idle">
+ <button id="duo-config">VPN setup &amp; network test</button>
  <p>Invite one friend to share a frame. Both cameras stay private until you connect and the host accepts.</p>
  <button class="duo-main" id="duo-host">Create room</button>
  <div class="duo-or">or join a friend</div>
@@ -22,7 +23,7 @@ const html=`<section id="rooms" hidden aria-label="Camera room">
  <select id="duo-edge" aria-label="Border"><option value="white">White border</option><option value="dark">Dark border</option><option value="mint">Mint border</option><option value="none">No border</option></select></div>
  <p class="duo-small">Drag the inset on the preview to position it. Arrow keys move it too.</p></div>
  </div>
- <button id="duo-live" class="duo-main" hidden disabled>Apply to camera</button>
+ <button id="duo-live" class="duo-main" hidden disabled>Share both on camera</button>
  <div class="duo-line"><button id="duo-pause" disabled>Pause video</button><button id="duo-leave">Leave room</button></div>
  </div>
  <p role="status" id="duo-info" aria-live="polite"></p>

@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CountryGate · Connections and updates</title><link rel="stylesheet" href="settings.css">
+<script defer src="directory.js"></script><script defer src="settings.js"></script></head>
+<body><main><header><img src="icons/countrygate-48.png" width="34" height="34" alt="">CountryGate <small id="version"></small></header>
+<section id="relay"><h1>Camera connection</h1>
+<p>If your friend’s request never arrives, test both computers with your VPNs on. This checks network access without opening your camera.</p>
+<label for="mode">Room connection</label><select id="mode"><option value="auto">Automatic · direct or relay</option><option value="relay">VPN · only use my relay</option></select>
+<details id="details"><summary>Set up a relay</summary>
+<p>A TURN server forwards encrypted video when a VPN blocks direct connections. Each of you can use a different provider. A provider may charge for bandwidth.</p>
+<ol><li>Get TURN credentials from your provider or <a target="_blank" rel="noreferrer" href="https://www.metered.ca/tools/openrelay/">Open Relay</a>.</li>
+<li>Choose a TCP endpoint. Prefer TLS on port 443. Paste the TURN address, username and password below. Never enter your account password or API key.</li>
+<li>Choose VPN mode, test and save on both devices. Leave any open room and create a new one.</li></ol>
+<label for="json">Optional · paste your provider’s ICE server JSON to fill the fields</label>
+<input type="password" id="json" autocomplete="off" placeholder="Paste a server list or enter the fields below">
+<label for="url">TURN address</label><input id="url" placeholder="turns:relay.example.com:443?transport=tcp" autocomplete="off">
+<div class="row"><div><label for="user">TURN username</label><input id="user" autocomplete="off"></div><div><label for="pass">TURN password</label><input type="password" id="pass" autocomplete="new-password"></div></div>
+<p>Saved in this browser’s local extension storage, without sync. The server sees your network address. Use limited credentials. Replace them when they expire.</p>
+<button id="clear">Forget relay</button></details>
+<div class="row"><button id="test">Test connection</button><button class="primary" id="save">Test and save</button></div>
+<output id="result" role="status"></output></section>
+<section id="updates"><h1>Extension updates</h1>
+<p>CountryGate checks GitHub for a signed release every 12 hours. To install updates automatically, select the installed <strong>extension</strong> folder once and grant write access. Only CountryGate browser files are updated. Native tools need a separate installer.</p>
+<p>Close OmeTV and camera rooms before applying updates. Changes take effect after the extension reloads. If folder access expires, select it again.</p>
+<div class="row"><button id="check">Check now</button><button id="enable" class="primary">Enable auto-update</button></div>
+<button id="disable" hidden>Turn off auto-install</button><output id="report" role="status"></output>
+<a href="https://github.com/Skylersz/Country-Gate/releases/latest" target="_blank" rel="noreferrer">View releases ↗</a>
+</section></main></body></html>

@@ -12,7 +12,7 @@ using Microsoft.Win32;
 using System.Linq;
 using System.Web.Script.Serialization;
 [assembly: AssemblyTitle("CountryGate Setup")]
-[assembly: AssemblyVersion("5.0.0.0")]
+[assembly: AssemblyVersion("5.1.0.0")]
 [assembly: AssemblyProduct("CountryGate")]
 class Setup : Form {
  static readonly string home=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CountryGate","Desktop");
@@ -148,7 +148,7 @@ class Setup : Form {
   Font=new Font("Segoe UI",10);BackColor=Color.White;ForeColor=Color.FromArgb(24,45,41);
   FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;AutoScaleMode=AutoScaleMode.Dpi;
   Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-  var title=new Label{Font=new Font("Segoe UI",20,FontStyle.Bold)};Put(title,"CountryGate   /   5.0",26,20,490,48);
+  var title=new Label{Font=new Font("Segoe UI",20,FontStyle.Bold)};Put(title,"CountryGate   /   5.1",26,20,490,48);
   Put(device,"Checking optional hardware...",29,76,483,28);
   Put(new Label(),"Browser",29,115,130,23);Put(new Label(),"Features",176,115,310,23);
   browser.DropDownStyle=edition.DropDownStyle=ComboBoxStyle.DropDownList;

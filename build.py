@@ -14,5 +14,5 @@ if os.name == "nt":
         "/reference:System.IO.Compression.FileSystem.dll", "/reference:System.Web.Extensions.dll",
         "/reference:System.Windows.Forms.dll", "/reference:System.Drawing.dll",
         r"/resource:dist\payload.zip,payload", r"/win32icon:dist\cg.ico",
-        r"/out:dist\CountryGate-Setup-5.0.0.exe", r"installer\Setup.cs")
+        r"/out:dist\CountryGate-Setup-5.1.0.exe", r"installer\Setup.cs")
     run(sys.executable, "-B", "installer/checksums.py")
